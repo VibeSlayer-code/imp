@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Navbar</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: #f5f5f7;
+      }
+
+      .device-info {
+        color: #86868b;
+        font-size: 11px;
+        padding: 0.5rem 2rem;
+        background: #1d1d1f;
+      }
+
+      .navbar {
+        background: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo-container {
+        display: flex;
+        align-items: center;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+        transition: transform 0.3s ease;
+        cursor: pointer;
+      }
+
+      .logo:hover {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .icon-btn {
+        height: 44px;
+        min-width: 44px;
+        border-radius: 22px;
+        background: #e8e7f2;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+        padding: 0;
+        gap: 0.5rem;
+        filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.1));
+      }
+
+      .icon-btn .icon-wrapper {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .icon-btn .icon-wrapper img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+
+      .icon-btn .btn-text {
+        opacity: 0;
+        width: 0;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 600;
+        color: #6366f1;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        padding-right: 0;
+      }
+
+      .icon-btn:hover {
+        padding-right: 1rem;
+        background: #ddd9f0;
+        filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.15));
+        transform: translateY(-2px);
+      }
+
+      .icon-btn:hover .btn-text {
+        opacity: 1;
+        width: auto;
+      }
+
+      .icon-btn:active {
+        transform: translateY(0);
+      }
+
+      .studios-btn {
+        background: #e8e7f2;
+        border: none;
+        color: #6366f1;
+        padding: 0.65rem 1.25rem;
+        border-radius: 22px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        height: 44px;
+        filter: drop-shadow(0 2px 4px rgba(99, 102, 241, 0.1));
+      }
+
+      .studios-btn:hover {
+        background: #ddd9f0;
+        transform: translateY(-2px);
+        filter: drop-shadow(0 4px 8px rgba(99, 102, 241, 0.15));
+      }
+
+      .studios-btn:active {
+        transform: translateY(0);
+      }
+
+      .studios-icon {
+        width: 18px;
+        height: 18px;
+      }
+
+      .login-btn {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+        padding: 0.65rem 2rem;
+        border-radius: 22px;
+        border: none;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        height: 44px;
+        filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));
+      }
+
+      .login-btn:hover {
+        transform: translateY(-2px);
+        filter: drop-shadow(0 4px 12px rgba(99, 102, 241, 0.4));
+      }
+
+      .login-btn:active {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="device-info">MacBook Pro 14" - 26</div>
+    <nav class="navbar">
+      <div class="logo-container">
+        <div class="logo">
+          <img src="assets/Logo.png" alt="Logo" />
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="icon-btn">
+          <div class="icon-wrapper">
+            <img src="assets/Group 1597880804 (2).png" alt="Home" />
+          </div>
+          <span class="btn-text">Home</span>
+        </button>
+
+        <button class="icon-btn">
+          <div class="icon-wrapper">
+            <img src="assets/Group 1597880804 (1).png" alt="Info" />
+          </div>
+          <span class="btn-text">Info</span>
+        </button>
+
+        <button class="icon-btn">
+          <div class="icon-wrapper">
+            <img src="assets/Group 1597880804.png" alt="Dashboard" />
+          </div>
+          <span class="btn-text">Dashboard</span>
+        </button>
+
+        <button class="icon-btn">
+          <div class="icon-wrapper">
+            <img src="assets/Group 1597880804 (3).png" alt="Menu" />
+          </div>
+          <span class="btn-text">Menu</span>
+        </button>
+
+        <button class="studios-btn">
+          <svg class="studios-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z" />
+          </svg>
+          Studios
+        </button>
+
+        <button class="login-btn">Log in</button>
+      </div>
+    </nav>
+  </body>
+</html>

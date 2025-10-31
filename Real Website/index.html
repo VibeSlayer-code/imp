@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Desperation Dashboard</title>
+
+  <!-- Firebase & Tailwind -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f0f0f 0%, #050505 100%);
+    }
+  </style>
+</head>
+
+<body class="text-white min-h-screen flex flex-col items-center p-6">
+  <h1 class="text-3xl font-bold mb-4">💰 Financial Desperation Dashboard</h1>
+
+  <!-- Sort Control -->
+  <div class="mb-6">
+    <label for="sortOrder" class="mr-2 text-sm text-gray-400">Sort by:</label>
+    <select id="sortOrder" class="bg-zinc-900 text-white p-2 rounded-md border border-zinc-700 focus:outline-none">
+      <option value="desc">Highest Desperation First</option>
+      <option value="asc">Lowest Desperation First</option>
+    </select>
+  </div>
+
+  <!-- Cards Container -->
+  <div id="userContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl"></div>
+
+  <script>
+    // ------------------------
+    // 🔥 FIREBASE CONFIG
+    // ------------------------
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // ------------------------
+    // 🎨 HELPER FUNCTIONS
+    // ------------------------
+    function getSeverity(score) {
+      if (score >= 75) return { label: "High", color: "bg-red-500" };
+      if (score >= 40) return { label: "Medium", color: "bg-yellow-500" };
+      return { label: "Low", color: "bg-green-500" };
+    }
+
+    const container = document.getElementById("userContainer");
+    const sortSelect = document.getElementById("sortOrder");
+    let allUsers = [];
+
+    // ------------------------
+    // 🧠 RENDER USERS
+    // ------------------------
+    function renderUsers(users) {
+      container.innerHTML = "";
+
+      users.forEach(u => {
+        const severity = getSeverity(u.desperation_score);
+        const card = document.createElement("div");
+        card.className =
+          "bg-zinc-900 border border-zinc-700 rounded-2xl p-5 shadow-lg hover:shadow-xl transition";
+
+        card.innerHTML = `
+          <div class="flex justify-between items-center mb-2">
+            <h2 class="text-xl font-semibold">${u.id}</h2>
+            <span class="px-3 py-1 rounded-full text-sm font-medium ${severity.color}">
+              ${severity.label}
+            </span>
+          </div>
+          <div class="text-5xl font-bold mb-3">${u.desperation_score ?? 0}</div>
+          <div class="text-sm text-zinc-400 mb-3">
+            Last analyzed: ${u.analyzedAt ? new Date(u.analyzedAt).toLocaleString() : "N/A"}
+          </div>
+          <div class="w-full bg-zinc-800 rounded-full h-3 overflow-hidden mb-4">
+            <div class="${severity.color} h-3 rounded-full" style="width: ${u.desperation_score ?? 0}%;"></div>
+          </div>
+          <ul class="text-sm text-zinc-300 space-y-1">
+            <li>💵 Wealth: ₹${u.wealth?.toLocaleString() ?? 0}</li>
+            <li>💻 Online: ${u.percentage_online_in_a_week ?? 0}%</li>
+            <li>🎰 Gambling: ₹${u.MoneySpentOnGamblingLuckyDraw?.toLocaleString() ?? 0}</li>
+            <li>💳 Debt: ₹${u.Debt?.toLocaleString() ?? 0}</li>
+            <li>💼 Salary: ₹${u.Monthly_salary?.toLocaleString() ?? 0}</li>
+            <li>🏦 Savings: ₹${u.savings?.toLocaleString() ?? 0}</li>
+            <li>🎟️ Lucky Draw: ${u.MonthlyLuckyDrawPercentage ?? 0}%</li>
+            <li>🚨 Criminal Record: ${u.CriminalRecordFinanciallyDesperatePeople ? "Yes" : "No"}</li>
+          </ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // ------------------------
+    // 📊 FETCH & SORT USERS
+    // ------------------------
+    db.collection("users").onSnapshot(snapshot => {
+      allUsers = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+      sortAndRender();
+    });
+
+    // Sort Function
+    function sortAndRender() {
+      const order = sortSelect.value;
+      const sorted = allUsers.sort((a, b) =>
+        order === "desc"
+          ? (b.desperation_score ?? 0) - (a.desperation_score ?? 0)
+          : (a.desperation_score ?? 0) - (b.desperation_score ?? 0)
+      );
+      renderUsers(sorted);
+    }
+
+    // Sort Change Event
+    sortSelect.addEventListener("change", sortAndRender);
+  </script>
+</body>
+</html>

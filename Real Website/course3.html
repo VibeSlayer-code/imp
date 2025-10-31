@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Market for Newbies</title>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@100;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        -webkit-font-smoothing: antialiased;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        font-family: "Inter", sans-serif;
+      }
+      a {
+        text-decoration: none;
+      }
+
+      /* NAVBAR */
+      nav {
+        width: 100%;
+        height: 100px;
+        padding: 0 60px;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: transparent;
+      }
+
+      .hero-nav-header {
+        font-weight: 900;
+        font-size: 20px;
+        color: black;
+        display: flex;
+        align-items: center;
+      }
+
+      #god {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .round-button {
+        width: 54px;
+        height: 55px;
+        border-radius: 41px;
+        border: none;
+        background: #d9d8ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .round-button:hover {
+        background: #605cff;
+        transform: translateY(-2px);
+      }
+
+      .round-button svg,
+      .round-button img {
+        width: 36px;
+        height: 36px;
+        fill: white;
+        z-index: 2;
+      }
+
+      .courses-button {
+        width: 104px;
+        height: 55px;
+        background: #a2a0ff;
+        border-radius: 41px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding-top: 6px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .courses-button:hover {
+        background: #605cff;
+        transform: translateY(-2px);
+      }
+
+      .courses-button svg {
+        width: 28px;
+        height: 28px;
+        fill: white;
+      }
+
+      .courses-button .text-label {
+        font-weight: 500;
+        color: white;
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .animated-button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 16px;
+        font-size: 20px;
+        background: #605cff;
+        border-radius: 33px;
+        font-weight: 500;
+        color: white;
+        cursor: pointer;
+        overflow: hidden;
+        height: 56px;
+        width: 198px;
+        transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button svg {
+        position: absolute;
+        width: 18px;
+        fill: white;
+        z-index: 9;
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button .arr-1 { right: 12px; }
+      .animated-button .arr-2 { left: -25%; }
+      .animated-button .circle {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        width: 20px; height: 20px;
+        background: #4a47cc;
+        border-radius: 50%;
+        opacity: 0;
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button .text {
+        position: relative;
+        z-index: 1;
+        transform: translateX(-8px);
+        transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .animated-button:hover { background: #4a47cc; }
+      .animated-button:hover .arr-1 { right: -25%; }
+      .animated-button:hover .arr-2 { left: 12px; }
+      .animated-button:hover .text { transform: translateX(8px); }
+      .animated-button:hover .circle { width: 220px; height: 220px; opacity: 1; }
+      .animated-button:active { transform: scale(0.95); }
+
+      .back-wrapper {
+        position: absolute;
+        top: 110px;
+        left: 60px;
+        z-index: 999;
+      }
+
+      .back-button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 500;
+        font-size: 16px;
+        color: #605cff;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 8px 12px;
+        border-radius: 12px;
+      }
+
+      .back-button:hover {
+        background: #d9d8ff;
+        transform: translateX(-4px);
+      }
+
+      .back-button svg {
+        width: 20px;
+        height: 20px;
+        fill: #605cff;
+      }
+
+      /* MAIN CONTENT */
+      .macbook-pro {
+        background: #fff;
+        width: 100%;
+        min-width: 1512px;
+        min-height: 1950px; /* increased height to accommodate longer text */
+        position: relative;
+        padding-top: 100px;
+      }
+
+      .rectangle {
+        position: absolute;
+        top: 1059px; left: 0;
+        width: 1512px; height: 796px;
+        background: #605cff;
+        border-radius: 20px;
+      }
+
+      .rectangle-6 {
+        position: absolute;
+        top: 1205px; left: 187px;
+        width: 1159px; height: 560px;
+        background: #383838;
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .text-wrapper-3 {
+        position: absolute;
+        top: 236px; left: 78px;
+        width: 700px;
+        font-weight: 700; color: #605cff;
+        font-size: 64px; letter-spacing: -1px; line-height: 1.2;
+      }
+
+      .text-wrapper-4 {
+        position: absolute;
+        top: 1109px; left: 571px;
+        font-weight: 700; color: white;
+        font-size: 40px; letter-spacing: -0.5px;
+      }
+
+      .text-wrapper-5 {
+        position: absolute;
+        top: 205px; left: 78px;
+        font-weight: 300; color: #666;
+        font-size: 24px;
+      }
+
+      .p, .text-wrapper-6 {
+        font-weight: 400;
+        color: #605cff;
+        font-size: 22px;
+        line-height: 1.7;
+        letter-spacing: .2px;
+        width: 682px;
+      }
+
+      .p {
+        position: absolute;
+        top: 446px;
+        left: 89px;
+        text-align: left;
+      }
+
+      /* SECOND PARAGRAPH MOVED DOWN */
+      .text-wrapper-6 {
+        position: absolute;
+        top: 730px;        /* was 650px → now 730px (shifted down) */
+        right: 80px;
+        text-align: right;
+      }
+
+      .play {
+        position: absolute;
+        top: 1480px; left: 722px; /* adjusted to stay centered */
+        width: 90px; height: 90px;
+        cursor: pointer;
+        transition: transform .3s ease;
+        z-index: 10;
+      }
+      .play:hover { transform: scale(1.1); }
+
+      #inlineVideo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: none;
+      }
+
+      .digital-classroom, .side-image {
+        position: absolute;
+        width: 420px; height: 340px;
+      }
+      .digital-classroom { top: 250px; right: 80px; }
+      .side-image        { top: 650px; left: 80px; }
+
+      .digital-classroom img,
+      .side-image img {
+        width: 100%; height: 100%;
+        object-fit: contain;
+        border-radius: 14px;
+        box-shadow: 0 12px 32px rgba(255,255,255,.18);
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 767px) {
+        nav { height: 60px; padding: 0 20px; }
+        .back-wrapper { top: 70px; left: 20px; }
+        .back-button { font-size: 14px; gap: 6px; }
+        .back-button svg { width: 16px; height: 16px; }
+        .hero-nav-header { font-size: 16px; }
+        .animated-button { font-size: 12px; height: 40px; width: 120px; }
+        .round-button, .courses-button { width: 40px; height: 40px; }
+        .courses-button .text-label { font-size: 9px; }
+        .round-button svg, .courses-button svg { width: 24px; height: 24px; }
+
+        .macbook-pro { min-width: auto; padding: 80px 20px 20px; min-height: auto; }
+
+        .text-wrapper-3 { font-size: 48px; width: 90%; left: 5%; top: 120px; }
+        .text-wrapper-5 { top: 80px; left: 5%; font-size: 20px; }
+
+        .p, .text-wrapper-6 {
+          position: static;
+          width: 90%;
+          margin: 30px auto;
+          text-align: left !important;
+        }
+        .p { margin-top: 20px; }
+
+        .digital-classroom, .side-image {
+          position: relative;
+          width: 100%; height: 280px;
+          left: 0 !important; right: 0 !important;
+          margin: 30px auto;
+        }
+
+        .rectangle { display: none; }
+        .rectangle-6 { width: 90%; left: 5%; height: 400px; top: 1100px; position: relative; margin: 40px auto; }
+        .text-wrapper-4 { top: auto; left: 50%; transform: translateX(-50%); position: relative; margin: 20px 0; }
+        .play { top: auto; left: 50%; transform: translateX(-50%); position: relative; margin: 20px auto; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav>
+      <a class="hero-nav-header" href="#">
+        <svg width="33" height="42" viewBox="0 0 33 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M18.03 15.9703L20.9897 15.9843L20.9681 20.5486L18.0084 20.5346L17.9855 25.3486L12.5653 25.323L12.5882 20.5089L0.000580247 20.4492L0.0210333 16.1347L11.6513 8.13748e-05L18.1056 0.0306778L18.03 15.9703ZM5.76345 15.9121L12.6098 15.9446L12.6537 6.67312L5.76345 15.9121Z"
+            fill="#605CFF"/>
+          <path d="M32.0221 15.9765C32.0119 18.1398 31.7177 20.0165 31.1396 21.6066C30.5377 23.1965 29.5801 24.6184 28.2666 25.8721C26.9293 27.1258 25.1645 28.318 22.972 29.4487C21.8043 30.0375 20.8866 30.5562 20.2188 31.0047C19.5271 31.4769 19.0375 31.95 18.75 32.4241C18.4625 32.8982 18.3172 33.4562 18.3141 34.0981C18.3112 34.7162 18.4513 35.2517 18.7344 35.7048C18.9937 36.1815 19.3842 36.5518 19.9059 36.8158C20.4276 37.1035 21.0807 37.2493 21.8652 37.253C23.1489 37.2591 24.1729 36.8835 24.9373 36.1264C25.6777 35.393 26.1464 34.3135 26.3434 32.888L31.9047 33.2353C31.6542 35.9205 30.6696 38.0198 28.9507 39.5331C27.208 41.0702 24.8627 41.8317 21.9149 41.8177C19.9655 41.8085 18.3148 41.4797 16.9628 40.8314C15.587 40.183 14.5452 39.2866 13.8375 38.1421C13.1059 36.9975 12.7438 35.6645 12.751 34.143C12.7573 32.8117 12.9884 31.6955 13.4444 30.7943C13.8766 29.8929 14.5818 29.0642 15.5601 28.3081C16.5384 27.552 17.826 26.7498 19.4228 25.9015C21.4724 24.8177 22.9868 23.8145 23.9659 22.892C24.9448 21.9932 25.4716 21.1993 25.5462 20.5103L12.8159 20.4499L12.8375 15.8855L32.0221 15.9765Z"
+            fill="#605CFF"/>
+          <path d="M0.00533401 19.4464L27.3069 19.5758L27.3016 20.6902L5.14749e-05 20.5608L0.00533401 19.4464Z"
+            fill="#605CFF"/>
+        </svg>
+      </a>
+
+      <div id="god">
+        <button class="round-button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+            <path d="M 15 2 A 1 1 0 0 0 14.300781 2.2851562 L 3.3925781 11.207031 A 1 1 0 0 0 3.3554688 11.236328 L 3.3183594 11.267578 L 3.3183594 11.269531 A 1 1 0 0 0 3 12 A 1 1 0 0 0 4 13 L 5 13 L 5 24 C 5 25.105 5.895 26 7 26 L 23 26 C 24.105 26 25 25.105 25 24 L 25 13 L 26 13 A 1 1 0 0 0 27 12 A 1 1 0 0 0 26.681641 11.267578 L 26.666016 11.255859 A 1 1 0 0 0 26.597656 11.199219 L 25 9.8925781 L 25 6 C 25 5.448 24.552 5 24 5 L 23 5 C 22.448 5 22 5.448 22 6 L 22 7.4394531 L 15.677734 2.2675781 A 1 1 0 0 0 15 2 z M 18 15 L 22 15 L 22 23 L 18 23 L 18 15 z"></path>
+          </svg>
+        </button>
+
+        <button class="round-button">
+          <img src="assets/Control Panel.svg" alt="Control Panel" />
+        </button>
+
+        <button class="round-button courses-button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+            <path d="M 12 2 C 6.4889971 2 2 6.4889971 2 12 C 2 17.511003 6.4889971 22 12 22 C 17.511003 22 22 17.511003 22 12 C 22 6.4889971 17.511003 2 12 2 z M 12 4 C 16.430123 4 20 7.5698774 20 12 C 20 16.430123 16.430123 20 12 20 C 7.5698774 20 4 16.430123 4 12 C 4 7.5698774 7.5698774 4 12 4 z M 11 7 L 11 13 L 17 13 L 17 11 L 13 11 L 13 7 L 11 7 z"></path>
+          </svg>
+          <span class="text-label">Courses</span>
+        </button>
+
+        <button class="round-button">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+            <path d="M15,3C8.373,3,3,8.373,3,15c0,6.627,5.373,12,12,12s12-5.373,12-12C27,8.373,21.627,3,15,3z M16,21h-2v-7h2V21z M15,11.5 c-0.828,0-1.5-0.672-1.5-1.5s0.672-1.5,1.5-1.5s1.5,0.672,1.5,1.5S15.828,11.5,15,11.5z"></path>
+          </svg>
+        </button>
+
+        <button class="animated-button">
+          <svg viewBox="0 0 24 24" class="arr-2" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+          </svg>
+          <span class="text">Log in</span>
+          <span class="circle"></span>
+          <svg viewBox="0 0 24 24" class="arr-1" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16.1716 10.9999L10.8076 5.63589L12.2218 4.22168L20 11.9999L12.2218 19.778L10.8076 18.3638L16.1716 12.9999H4V10.9999H16.1716Z"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="back-wrapper">
+      <button class="back-button" onclick="window.location.href='courses.html'">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+        </svg>
+        Back to Courses
+      </button>
+    </div>
+
+    <div class="macbook-pro">
+      <div class="rectangle"></div>
+
+      <div class="rectangle-6">
+        <video id="inlineVideo" controls>
+          <source src="assets/hello.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </source>
+        </video>
+      </div>
+
+      <div class="text-wrapper-3">19 Ways To Make Money</div>
+      <div class="text-wrapper-4">Video explanation</div>
+      <div class="text-wrapper-5">Course</div>
+
+      <!-- EXPANDED FIRST PARAGRAPH -->
+      <p class="p">
+        There are countless modern ways to make money, and the smartest approach is to blend creativity with skill. You can build micro-SaaS tools, offer freelance programming, sell digital products like Notion templates, or design complete UI/UX kitanes, while affiliate marketing and dropshiping.
+      </p>
+
+      <!-- SECOND PARAGRAPH – SHIFTED DOWN -->
+      <p class="text-wrapper-6">
+        Print-on-demand stores, website template sales, and mobile app development make your portfolio scalable. Security testing and bug bounties reward technical depth, while Discord bots and premium features create subscription income. You can also monetize open-source projects via sponsorships or offer white-label services to agencies.
+      </p>
+
+      <img class="play" src="assets/Play.png" alt="Play" id="playButton">
+
+      <div class="digital-classroom">
+        <img src="assets/Different languages of the world.png" alt="Digital classroom">
+      </div>
+
+      <div class="side-image">
+        <img src="assets/metal safe and money around.png" alt="Market illustration">
+      </div>
+    </div>
+
+    <script>
+      const playBtn = document.getElementById('playButton');
+      const video   = document.getElementById('inlineVideo');
+
+      playBtn.addEventListener('click', () => {
+        video.style.display = 'block';
+        video.play();
+        playBtn.style.opacity = '0';
+        playBtn.style.pointerEvents = 'none';
+      });
+
+      video.addEventListener('ended', () => {
+        playBtn.style.opacity = '1';
+        playBtn.style.pointerEvents = 'auto';
+      });
+    </script>
+  </body>
+</html>
